@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Advisory System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Krishi Mitra</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-section="home"><a href="#"><img src="WhatsApp Image 2025-09-02 at 21.17.01_e5e8ce49.jpg"/> Home</a></li>
+                    <li data-section="crop-recommendation"><a href="#"><img src="Screenshot_2025-09-02-20-51-56-965_mark.via.gp-edit.jpg"/> Crop Recommendation</a></li>
+                    <li data-section="yield"><a href="#"><img src="1756827023910.jpg"/> Yield Prediction</a></li>
+                    <li data-section="pest"><a href="#"><img src="IMG_20250902_210150.jpg"/> Pest Alerts</a></li>
+                    <li data-section="irrigation"><a href="#"><img src="images (3).jpeg.jpg"/> Irrigation Schedule</a></li>
+                    <li data-section="calendar"><a href="#"><img src="image.png"/> Sowing Calendar</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="user-profile">
+                    <span>User Profile</span>
+                    <img src="1532753.png" alt="User Avatar">
+                </div>
+            </header>
+
+            <!-- Dynamic Sections -->
+            <section id="home" class="content-section active-section">
+                <div class="widgets-grid">
+                    <div class="card weather">
+                        <h3>Current Weather</h3>
+                        <div class="weather-info">
+                            <img src="images.png" alt="Sunny Icon">
+                            <p class="temperature">35°C</p>
+                            <p class="condition">Sunny</p>
+                        </div>
+                    </div>
+                    <div class="card recommended-crops">
+                        <h3>Top Crops</h3>
+                        <div class="crops" id="crop-list">
+                            <div class="card recommended-crops">
+  <h3>Top Crops</h3>
+  <div class="crops" id="crop-list">
+      <!-- Crops added dynamically from JS -->
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Sirf top 3 crops
+    const topCrops = [
+        { name: "Rice", img: "4fbaad47df8c46c296f9f760343c4a71.jpeg.jpg" },
+        { name: "Wheat", img: "e6451422165644d7acc2864e58c9f4f6.png" },
+        { name: "Maize", img: "images (1).png" }
+    ];
+
+    const cropListDiv = document.getElementById("crop-list");
+
+    topCrops.forEach(crop => {
+        let cropItem = document.createElement("div");
+        cropItem.classList.add("crop-item");
+        cropItem.innerHTML = `
+            <img src="${crop.img}" alt="${crop.name}">
+            <span>${crop.name}</span>
+        `;
+        cropListDiv.appendChild(cropItem);
+    });
+});
+</script>
+
+<style>
+.crops {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.crop-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  background: #f4f4f4;
+  border-radius: 12px;
+  width: 100px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.crop-item img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 8px;
+}
+
+.crop-item span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.crop-item:hover {
+  background: #e0e0e0;
+  transform: scale(1.05);
+}
+</style>
+<!-- Crops added dynamically from JS -->
+                        </div>
+                    </div>
+                    <div class="card soil-health">
+                        <h3>Soil Health</h3>
+                        <div class="progress-circle" data-value="78">
+                            <div class="progress-circle-inner">
+                                <span id="soil-health-value">0%</span>
+                                <p>Good</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card water-level">
+                        <h3>Water Level</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="water-level-bar" style="width: 0%;"></div>
+                        </div>
+                        <p id="water-level-value">0%</p>
+                    </div>
+                    <div class="card yield-trends">
+                        <h3>Crop Yield Trends</h3>
+                        <img src="1756827023910.jpg" alt="Crop Yield Trends Graph" class="chart-img">
+                    </div>
+                    <div class="card pest-risk">
+                        <h3>Pest Risk</h3>
+                        <img src="file_00000000319462308185a156c7a52ed9.png" alt="Pest Risk Graph" class="chart-img">
+                    </div>
+                </div>
+                    <br>
+                <!-- Extra scrollable details -->
+                <div class="extra-info">
+                    <div class="card">
+                        <h3>Farming Tips</h3>
+                        <p>Use crop rotation to improve soil fertility. Ensure proper irrigation and avoid over-watering.</p>
+                    </div>
+                    <br>
+         
+                    <div class="card">
+                        <h3>Upcoming Weather Forecast</h3>
+                        <p>Next week: Chances of light rain. Ideal time for sowing rice and wheat.</p>
+                    </div>
+                    <br>
+         
+                    <div class="card">
+                        <h3>Common Crop Diseases</h3>
+                        <p>Wheat rust, Paddy blast, Maize leaf blight are common. Use preventive fungicides.</p>
+                    </div>
+                    <br>
+         
+                    <div class="card">
+                        <h3>Market Prices</h3>
+                        <p>Wheat: ₹2100/quintal, Rice: ₹2500/quintal, Maize: ₹1900/quintal</p>
+                    </div>
+                </div>
+            </section>
+             <br>
+            <section id="crop-recommendation" class="content-section">
+                <h2>Crop Recommendation</h2>
+                <p>Based on your soil and weather data, the best crops are shown here.</p>
+                <div id="recommendation-details"></div>
+            </section>
+               <br>
+            <section id="yield" class="content-section">
+                <h2>Yield Prediction</h2>
+                <p>Expected yield for major crops this season.</p>
+                <img src="flat-vector-illustration-of-a-crop-yield_9jSImg9pR2i80UlS4jQi7g_gJpJx_lrSt2ICBE-ymc0Qg.jpeg" width="100%">
+            </section>
+               <br>
+            <section id="pest" class="content-section">
+                <h2>Pest Alerts</h2>
+                <p>⚠ High risk of locusts detected in northern fields.</p>
+                <p>⚠ Chances of bollworm in cotton crops. Use pheromone traps.</p>
+            </section>
+             <br>
+            <section id="irrigation" class="content-section">
+                <h2>Irrigation Schedule</h2>
+                <p>Rice: Every 7 days | Wheat: Every 10 days | Maize: Every 12 days</p>
+            </section>
+             <br>
+            <section id="calendar" class="content-section">
+                <h2>Sowing Calendar</h2>
+                <p>Rice: June-July | Wheat: Nov-Dec | Maize: March-April</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
